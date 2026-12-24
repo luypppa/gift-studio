@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#26070f"><title>Gift Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Tajawal:wght@400;500;700&family=Great+Vibes&display=swap');
+:root{--wine:#26070f;--wine2:#3b1020;--gold:#d9bd91;--cream:#f7eee5;--muted:#cbb7b0;--panel:#fffaf6;--ink:#401a25}
+*{box-sizing:border-box}body{margin:0;background:#f3eee9;color:#25191b;font-family:Tajawal,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+header{background:var(--wine);color:var(--cream);padding:18px max(18px,calc((100% - 1050px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{font:28px 'Great Vibes',cursive;color:var(--gold)}header span{font-size:13px;color:var(--muted)}
+main{max-width:1050px;margin:30px auto;padding:0 16px}.panel{background:white;border-radius:18px;padding:22px;box-shadow:0 8px 30px #32101a0d;margin-bottom:18px}.hero{background:linear-gradient(135deg,#26070f,#50162a);color:white;border-radius:20px;padding:28px;margin-bottom:20px}.hero h1{font:42px 'Great Vibes',cursive;margin:0 0 8px;color:#f5dfbd}.hero p{margin:0;color:#e5d4cf}
+h2{margin:0 0 16px;color:var(--wine);font-size:22px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.field{display:flex;flex-direction:column;gap:7px;margin:12px 0;flex:1;min-width:190px}.field label{font-size:13px;color:#6b5158}.field input,.field textarea,.field select{width:100%;border:1px solid #e5d9d5;border-radius:10px;padding:12px;background:#fff;color:#291d20}.field textarea{min-height:100px;resize:vertical}
+.btn{border:0;border-radius:10px;padding:11px 18px;background:var(--wine);color:white}.btn.alt{background:#eee4e0;color:var(--wine)}.btn.gold{background:#d5b78d;color:#32131d}.btn.danger{background:#9e3045}.muted{color:#806e70;font-size:13px}.notice{padding:12px 14px;border-radius:10px;background:#f7f0e9;color:#60414b;margin:12px 0;white-space:pre-wrap}.gift-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.gift-card{border:1px solid #eee2de;border-radius:14px;padding:16px}.gift-card h3{margin:0 0 8px;color:var(--wine)}.gift-card .row{margin-top:12px}
+#publicView{background:#26070f;color:#f7eee5;min-height:100vh;font-family:'Cormorant Garamond',Georgia,serif}
+.public-screen{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:38px 18px;position:relative;overflow:hidden}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 20px 30px,#fff9 98%,transparent),radial-gradient(1px 1px at 80px 120px,#e9cba6aa 98%,transparent),radial-gradient(2px 2px at 160px 70px,#fff7 98%,transparent);background-size:190px 170px,230px 210px,290px 260px;animation:tw 5s infinite alternate}
+@keyframes tw{to{opacity:.35}}.public-inner{position:relative;z-index:1;max-width:850px;width:100%}.year{font-size:clamp(4rem,17vw,8rem);letter-spacing:.15em;margin:0}.script{font:clamp(2.8rem,9vw,5rem) 'Great Vibes',cursive;margin:0}.timer{display:flex;justify-content:center;gap:22px;margin:30px 0}.timer b{display:block;font:clamp(1.5rem,5vw,2.4rem) Georgia}.timer small{letter-spacing:.12em;color:#cbb7b0;font:11px Arial}.pubbtn{border:1px solid var(--gold);background:transparent;color:white;padding:12px 20px;margin-top:18px}
+.pub-section{padding:75px 16px;max-width:950px;margin:auto;text-align:center}.pub-title{font:clamp(2.6rem,8vw,4.3rem) 'Great Vibes',cursive;margin:0 0 30px}.mem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px}.mem{background:#f6eee6;color:#3c1821;padding:9px 9px 5px;transform:rotate(var(--r));box-shadow:0 10px 30px #0005}.mem img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}.mem h3{font:26px 'Great Vibes',cursive;margin:7px 0 2px}.mem p{font:14px Tajawal,Arial;white-space:pre-wrap;margin:3px 4px 9px}
+.letter-wrap{padding:40px 16px 90px;display:flex;justify-content:center}.letter{background:#f4e9df;color:#4b1c27;width:min(550px,100%);padding:35px 26px;box-shadow:0 15px 45px #0006;border:1px solid #d9c4b2}.letter h2{font:42px 'Great Vibes',cursive;text-align:center;color:#4b1c27}.letter p{font:20px/1.8 'Cormorant Garamond',Georgia,serif;text-align:center;white-space:pre-wrap}.confetti{position:fixed;top:-15px;width:7px;height:12px;z-index:8;animation:fall 5s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(900deg);opacity:.1}}
+@media(max-width:520px){.timer{gap:12px}.panel{padding:17px}.hero h1{font-size:36px}}
+</style>
+</head>
+<body>
+<header><div><strong>Gift Studio</strong><br><span>أنشئ هدايا رقمية وشاركها برابط مستقل</span></div><span id="headerStatus">لوحة التحكم</span></header>
+<div id="adminView"><main>
+<section class="hero"><h1>اصنع ذكرى لا تُنسى</h1><p>أنشئ هدية، أضف صورك ورسالتك، ثم انشر رابطًا خاصًا للمشاهدة.</p></section>
+<div id="setupNotice" class="notice hidden"></div>
+<section id="loginPanel" class="panel">
+<h2>دخول لوحة التحكم</h2><p class="muted">هذه اللوحة مخصصة لحسابك. أنشئ حساب المدير أولًا من لوحة Supabase وفق التعليمات المرفقة.</p>
+<div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="you@example.com"></div>
+<div class="field"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password"></div>
+<button class="btn" id="loginBtn">تسجيل الدخول</button><div id="loginMsg" class="notice hidden"></div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel"><div class="row" style="justify-content:space-between"><h2>هداياي</h2><button class="btn alt" id="logoutBtn">تسجيل الخروج</button></div><button class="btn gold" id="newGiftBtn">＋ إنشاء هدية جديدة</button><div id="giftList" class="gift-grid" style="margin-top:18px"></div></div>
+<div class="panel hidden" id="editor">
+<div class="row" style="justify-content:space-between"><h2 id="editorTitle">إنشاء هدية</h2><button class="btn alt" id="closeEditor">إغلاق</button></div>
+<input type="hidden" id="giftId"><input type="hidden" id="giftSlug">
+<div class="row"><div class="field"><label>عنوان الهدية</label><input id="giftTitle" placeholder="مثلاً: سنة سعيدة يا ..."></div><div class="field"><label>اسم المستلم</label><input id="recipient" placeholder="الاسم أو اللقب"></div></div>
+<div class="row"><div class="field"><label>السنة</label><input id="giftYear" type="number" value="2027"></div><div class="field"><label>موعد المفاجأة</label><input id="targetDate" type="datetime-local" value="2027-01-01T00:00"></div></div>
+<div class="field"><label>الرسالة الشخصية</label><textarea id="giftMessage" placeholder="اكتب رسالتك هنا..."></textarea></div>
+<div class="field"><label>التوقيع</label><input id="signature" placeholder="بكل حب..."></div>
+<div class="field"><label>الموسيقى (اختياري، MP3)</label><input id="musicFile" type="file" accept="audio/mpeg,audio/mp3,audio/*"><small class="muted">يمكنك رفع ملف تملك حق استخدامه. سيظهر زر تشغيل للمستلم.</small></div>
+<div class="field"><label>الذكريات والصور</label><div id="memoryRows"></div><button class="btn alt" id="addMemory">＋ إضافة ذكرى</button></div>
+<div class="row"><button class="btn" id="saveDraft">حفظ كمسودة</button><button class="btn gold" id="publishGift">نشر الهدية</button></div>
+<div id="editorMsg" class="notice hidden"></div>
+</div>
+</section>
+</main></div>
+<div id="publicView" class="hidden">
+<section class="public-screen" id="countdown"><div class="stars"></div><div class="public-inner"><h1 class="year" id="pubYear">2027</h1><p class="script">A little surprise for you</p><div class="timer"><div><b id="d">00</b><small>DAYS</small></div><div><b id="h">00</b><small>HOURS</small></div><div><b id="m">00</b><small>MINUTES</small></div><div><b id="s">00</b><small>SECONDS</small></div></div><p id="countHint" style="color:#d4c0b9">The surprise is waiting for you</p></div></section>
+<section class="public-screen hidden" id="celebrate"><div class="stars"></div><div class="public-inner"><h1 class="script" style="font-size:clamp(4rem,15vw,8rem)">Happy New Year</h1><p id="welcomeName"></p><button class="pubbtn" onclick="document.getElementById('publicMemories').scrollIntoView({behavior:'smooth'})">OPEN OUR MEMORIES</button></div></section>
+<section class="pub-section" id="publicMemories"><h2 class="pub-title">Memories of the Year</h2><div class="mem-grid" id="publicMemoryGrid"></div></section>
+<section class="letter-wrap"><article class="letter"><h2 id="letterTitle">A little note for you</h2><p id="publicMessage"></p><p id="publicSignature" style="font:32px 'Great Vibes',cursive;text-align:right"></p></article></section>
+<div style="text-align:center;padding:20px;color:#cbb7b0;font:12px Arial">MADE WITH LOVE</div>
+<audio id="publicAudio" loop></audio><button class="pubbtn" id="audioBtn" style="position:fixed;bottom:18px;right:18px;z-index:4">♫ PLAY MUSIC</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const config=window.GIFT_CONFIG||{};
+const configured=config.url&&config.anonKey&&!config.url.includes('YOUR_')&&!config.anonKey.includes('YOUR_');
+const client=configured?supabase.createClient(config.url,config.anonKey):null;
+let memories=[];
+function note(el,msg){el.textContent=msg;el.classList.remove('hidden')}
+function hide(el){el.classList.add('hidden')}
+function slugify(s){return (s||'gift').toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'').slice(0,40)||'gift'}
+function setUp(){if(!configured){note($('setupNotice'),'قبل الاستخدام: افتح config.js وضع رابط مشروع Supabase ومفتاح anon/public. ثم نفّذ schema.sql واتبع README.');$('loginBtn').disabled=true;$('loginBtn').textContent='أكمل إعداد Supabase أولاً';}}
+setUp();
+$('loginBtn').onclick=async()=>{if(!client)return;const {error}=await client.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){note($('loginMsg'),error.message);return;}await showDashboard();};
+$('logoutBtn').onclick=async()=>{await client.auth.signOut();$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');};
+async function showDashboard(){const {data:{user}}=await client.auth.getUser();if(!user)return;$('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');await loadGifts();}
+client?.auth.onAuthStateChange((_e,session)=>{if(session)showDashboard();});
+async function loadGifts(){const {data,error}=await client.from('gifts').select('*').order('created_at',{ascending:false});if(error){alert(error.message);return;}const list=$('giftList');list.innerHTML='';(data||[]).forEach(g=>{const card=document.createElement('div');card.className='gift-card';const url=location.origin+location.pathname+'?gift='+encodeURIComponent(g.slug);card.innerHTML=`<h3></h3><div class="muted"></div><div class="row"><button class="btn alt edit">تعديل</button><button class="btn alt copy">نسخ الرابط</button><button class="btn danger delete">حذف</button></div>`;card.querySelector('h3').textContent=g.title;card.querySelector('.muted').textContent=(g.status==='published'?'منشورة':'مسودة')+' · '+g.slug;card.querySelector('.edit').onclick=()=>editGift(g);card.querySelector('.copy').onclick=()=>navigator.clipboard.writeText(url).then(()=>alert('تم نسخ الرابط'));card.querySelector('.delete').onclick=()=>deleteGift(g);list.appendChild(card);});if(!data?.length)list.innerHTML='<p class="muted">لم تنشئ أي هدية بعد. اضغط إنشاء هدية جديدة.</p>';}
+$('newGiftBtn').onclick=()=>{resetEditor();$('editor').classList.remove('hidden');$('editorTitle').textContent='إنشاء هدية جديدة';};
+$('closeEditor').onclick=()=>$('editor').classList.add('hidden');
+function resetEditor(){['giftId','giftSlug','giftTitle','recipient','giftMessage','signature'].forEach(id=>$(id).value='');$('giftYear').value='2027';$('targetDate').value='2027-01-01T00:00';$('musicFile').value='';memories=[];renderMemoryRows();hide($('editorMsg'));}
+$('addMemory').onclick=()=>{memories.push({id:null,title:'',caption:'',image_url:'',file:null});renderMemoryRows();};
+function renderMemoryRows(){const wrap=$('memoryRows');wrap.innerHTML='';memories.forEach((m,i)=>{const box=document.createElement('div');box.className='panel';box.style.padding='12px';box.innerHTML=`<div class="row"><div class="field"><label>عنوان الذكرى</label><input class="mtitle"></div><div class="field"><label>التاريخ أو الشهر</label><input class="mdate" placeholder="January 2026"></div></div><div class="field"><label>وصف الذكرى</label><textarea class="mcaption" style="min-height:65px"></textarea></div><div class="field"><label>الصورة</label><input class="mfile" type="file" accept="image/*"><small class="muted"></small></div><button class="btn danger remove">حذف الذكرى</button>`;box.querySelector('.mtitle').value=m.title||'';box.querySelector('.mdate').value=m.date||'';box.querySelector('.mcaption').value=m.caption||'';box.querySelector('.mfile').onchange=e=>{m.file=e.target.files[0]||null;};box.querySelector('.remove').onclick=()=>{memories.splice(i,1);renderMemoryRows();};['.mtitle','.mdate','.mcaption'].forEach((sel,j)=>box.querySelector(sel).oninput=e=>{if(j===0)m.title=e.target.value;if(j===1)m.date=e.target.value;if(j===2)m.caption=e.target.value;});if(m.image_url)box.querySelector('small').textContent='تم حفظ صورة لهذه الذكرى';wrap.appendChild(box);});}
+async function editGift(g){resetEditor();$('editor').classList.remove('hidden');$('editorTitle').textContent='تعديل الهدية';$('giftId').value=g.id;$('giftSlug').value=g.slug;$('giftTitle').value=g.title;$('recipient').value=g.recipient||'';$('giftYear').value=g.year;$('targetDate').value=g.target_at?new Date(g.target_at).toISOString().slice(0,16):'2027-01-01T00:00';$('giftMessage').value=g.message||'';$('signature').value=g.signature||'';const {data}=await client.from('memories').select('*').eq('gift_id',g.id).order('sort_order');memories=(data||[]).map(m=>({...m,file:null}));renderMemoryRows();}
+async function upload(path,file,contentType){const {error}=await client.storage.from('gift-assets').upload(path,file,{upsert:true,contentType});if(error)throw error;const {data}=client.storage.from('gift-assets').getPublicUrl(path);return data.publicUrl;}
+async function saveGift(status){try{const {data:{user}}=await client.auth.getUser();const id=$('giftId').value||crypto.randomUUID();const title=$('giftTitle').value.trim();if(!title)throw Error('اكتب عنوان الهدية أولاً');const slug=slugify(title)+'-'+id.slice(0,6);let music_url=null;
+const existing=$('giftId').value? (await client.from('gifts').select('music_url').eq('id',id).single()).data:null;music_url=existing?.music_url||null;
+if($('musicFile').files[0])music_url=await upload(`${user.id}/${id}/music-${Date.now()}.mp3`,$('musicFile').files[0],$('musicFile').files[0].type||'audio/mpeg');
+const payload={id,owner_id:user.id,title,recipient:$('recipient').value,year:Number($('giftYear').value)||2027,target_at:new Date($('targetDate').value).toISOString(),message:$('giftMessage').value,signature:$('signature').value,slug:$('giftSlug').value||slug,status,music_url,updated_at:new Date().toISOString()};
+const {error}=await client.from('gifts').upsert(payload);if(error)throw error;
+for(let i=0;i<memories.length;i++){const m=memories[i];let image_url=m.image_url||null;if(m.file)image_url=await upload(`${user.id}/${id}/${crypto.randomUUID()}-${m.file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`,m.file,m.file.type);const row={gift_id:id,title:m.title||m.date||`Memory ${i+1}`,date_label:m.date||'',caption:m.caption||'',image_url,sort_order:i};const {error:e}=await client.from('memories').upsert({...row,...(m.id?{id:m.id}:{})});if(e)throw e;}
+const keep=memories.filter(m=>m.id).map(m=>m.id);let q=client.from('memories').delete().eq('gift_id',id);if(keep.length)q=q.not('id','in','('+keep.join(',')+')');const {error:de}=await q;if(de)console.warn(de);
+note($('editorMsg'),status==='published'?'تم حفظ الهدية ونشرها. انسخ رابطها من بطاقة الهدية.':'تم حفظ الهدية كمسودة.');await loadGifts();
+}catch(e){note($('editorMsg'),'تعذّر الحفظ: '+(e.message||e));}}
+$('saveDraft').onclick=()=>saveGift('draft');$('publishGift').onclick=()=>saveGift('published');
+async function deleteGift(g){if(!confirm('هل تريد حذف هذه الهدية وذكرياتها؟'))return;const {error}=await client.from('gifts').delete().eq('id',g.id);if(error)alert(error.message);else loadGifts();}
+async function showPublic(slug){$('adminView').classList.add('hidden');$('publicView').classList.remove('hidden');$('headerStatus').textContent='هدية خاصة';const {data:g,error}=await client.from('gifts').select('*').eq('slug',slug).eq('status','published').single();if(error||!g){$('publicView').innerHTML='<div class="public-screen"><div><h1 class="script">This gift is private</h1><p>هذه الهدية غير متاحة أو لم تُنشر بعد.</p></div></div>';return;}
+$('pubYear').textContent=g.year;$('welcomeName').textContent=g.recipient?`For ${g.recipient}`:'';$('letterTitle').textContent=g.title||'A little note for you';$('publicMessage').textContent=g.message||'';$('publicSignature').textContent=g.signature||'With love';
+const {data:ms}=await client.from('memories').select('*').eq('gift_id',g.id).order('sort_order');const grid=$('publicMemoryGrid');grid.innerHTML='';(ms||[]).forEach((m,i)=>{const card=document.createElement('div');card.className='mem';card.style.setProperty('--r',i%2?'1deg':'-1deg');if(m.image_url){const img=document.createElement('img');img.src=m.image_url;img.alt=m.title;card.appendChild(img);}const h=document.createElement('h3');h.textContent=m.title||m.date_label;card.appendChild(h);const p=document.createElement('p');p.textContent=[m.date_label,m.caption].filter(Boolean).join(' · ');card.appendChild(p);grid.appendChild(card);});
+if(g.music_url){$('publicAudio').src=g.music_url;$('audioBtn').classList.remove('hidden');}else $('audioBtn').classList.add('hidden');
+let timer;function tick(){const diff=new Date(g.target_at).getTime()-Date.now();if(diff<=0){$('countdown').classList.add('hidden');$('celebrate').classList.remove('hidden');if(!timer)confetti();clearInterval(timer);return;}let x=diff;const vals=[Math.floor(x/86400000),Math.floor(x%86400000/3600000),Math.floor(x%3600000/60000),Math.floor(x%60000/1000)];['d','h','m','s'].forEach((id,i)=>$(id).textContent=String(vals[i]).padStart(2,'0'));}tick();timer=setInterval(tick,1000);
+}
+function confetti(){for(let i=0;i<100;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#d8b77d','#f7eee5','#9d4254','#fff'][i%4];c.style.animationDelay=Math.random()*2+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),7000);}}
+$('audioBtn').onclick=async()=>{const a=$('publicAudio');if(a.paused){try{await a.play();$('audioBtn').textContent='Ⅱ PAUSE MUSIC';}catch(e){alert('اضغط مرة أخرى لتشغيل الصوت.');}}else{a.pause();$('audioBtn').textContent='♫ PLAY MUSIC';}};
+const params=new URLSearchParams(location.search);if(params.has('gift')){if(client)showPublic(params.get('gift'));else{$('adminView').classList.add('hidden');$('publicView').classList.remove('hidden');$('publicView').innerHTML='<div class="public-screen"><div><h1 class="script">Gift Studio</h1><p>إعداد الاتصال بقاعدة البيانات غير مكتمل.</p></div></div>';}}else if(client){client.auth.getSession().then(({data})=>{if(data.session)showDashboard();});}
+</script>
+</body></html>
